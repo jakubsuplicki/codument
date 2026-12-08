@@ -12,7 +12,7 @@ const repoRoot = join(here, "..");
 // justified on its own terms, never "for <that product>". This test mechanically
 // enforces the rule across the directories that define the shipped surface, so a
 // stray reference fails CI instead of leaking into a published package.
-const ENFORCED_DIRS = ["src", "templates", "skills", "agents", "rules"];
+const ENFORCED_DIRS = ["src", "templates", "skills", "agents"];
 
 // The forbidden markers are held base64-encoded so the literal terms are
 // themselves absent from this repository (the rule applies to this test too).

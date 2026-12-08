@@ -7,7 +7,7 @@ description: >
   choosing an architecture, weighing a trade-off (consistency vs availability, build
   vs buy, which datastore or technology to choose), planning a migration, or asks to architect a system. Do NOT use for
   implementing a single endpoint, query, or component (use senior-backend /
-  senior-frontend), or for reviewing existing code (use code-reviewer / review-codebase).
+  senior-frontend), or for reviewing existing code (use code-reviewer).
 ---
 
 # Software Architecture
@@ -92,4 +92,3 @@ What problem are we solving and why now?
 - Every new component is operational burden — justify it
 - The best architecture is the simplest one that meets the requirements
 - If you can't explain it on a whiteboard in 5 minutes, it's too complex
-- After making any code changes, run `codument context --file <path> --owner` to find the owning doc — one line, not a read of the whole registry — and update it. This is part of the project's Definition of Done.

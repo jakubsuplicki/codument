@@ -1,6 +1,6 @@
 # Contributing
 
-codument is a solo-authored, source-available project. I build and maintain it on my own, so it's both a working tool and a portfolio of how I approach change control for AI-made changes.
+codument is a solo-authored, source-available project. I build and maintain it on my own, so it's both a working tool and a record of how I approach working with coding agents.
 
 I'm not accepting code contributions, so please don't open a pull request. It's nothing personal; I just want to keep the codebase something I can fully stand behind.
 
@@ -28,12 +28,7 @@ npm test
 
 ## Releasing
 
-How a version is cut here — changelog, the three files carrying the version, the tag, the GitHub
-release, then npm — is written down in [docs/guides/releasing.md](docs/guides/releasing.md).
-
-## Getting feedback from a real run
-
-Codument's best releases have come from building something real with it and then interrogating the
-agent that did. How to run that interrogation so it returns evidence rather than agreeable prose —
-the artifacts to pull, the counts to ask for, and the probes that have each found a real defect —
-is in [docs/guides/field-validation.md](docs/guides/field-validation.md).
+Nothing is automated. In order: move `## [Unreleased]` in `CHANGELOG.md` into a dated version
+section; set the version in `package.json` and in both places in `package-lock.json`; run
+`npm run lint && npm run typecheck && npm test && npm run build`; commit, tag `vX.Y.Z` and push;
+create the GitHub release from the changelog section; `npm publish` last.

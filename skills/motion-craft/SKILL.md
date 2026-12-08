@@ -258,6 +258,3 @@ When reviewing UI/motion code, you MUST output a single markdown table — never
 - **Slow-motion / frame-by-frame.** Temporarily 2-5× the duration (or Chrome DevTools Animations panel; on native, log the shared value). Watch for: overlapping crossfade states, abrupt easing, wrong origin, out-of-sync properties.
 - **Review the next day with fresh eyes** — you'll see what you missed.
 - **Test gestures on real devices.** Simulators lie about touch; use a physical phone (web: visit your dev server by IP, Safari remote devtools).
-
-# Definition of Done
-After any code changes, run `codument context --file <path> --owner` to find the owning doc — one line, not a read of the whole registry — and update it — part of this project's Definition of Done.
