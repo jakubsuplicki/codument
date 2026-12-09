@@ -35,6 +35,9 @@ This is a breaking release.
 - The page asks for a short plan in the chat before a feature, with the user's
   choices as numbered questions, and for a commit only when the user asks; see
   [docs/decisions/002-plan-in-the-chat.md](docs/decisions/002-plan-in-the-chat.md).
+- The page asks for a bug to be reproduced with a failing test before the code
+  changes; see
+  [docs/decisions/004-reproduce-before-fixing.md](docs/decisions/004-reproduce-before-fixing.md).
 - The craft skills stay in `skills/` and are copied by hand.
 - No runtime dependencies.
 

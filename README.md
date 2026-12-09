@@ -36,7 +36,7 @@ Agents are good at reading code and bad at guessing what the code does not say. 
 3. **What must hold.** Invariants, forbidden moves, and why, each linked to the test that enforces it. It grows from incidents: when you correct the agent on something that would happen again, the correction goes here as one line with its reason.
 4. **Hidden coupling.** "Change X and you must also change Y", for what the compiler will not catch.
 
-It ends with a few working rules: write the least code that fully solves the problem, fix bugs at the root, prove new logic with a test, plan a feature in the chat and ask only the choices that are yours, get an independent review before calling the work done, and commit only when asked.
+It ends with a few working rules: write the least code that fully solves the problem, reproduce a bug with a failing test and then fix it at the root, prove new logic with a test, plan a feature in the chat and ask only the choices that are yours, get an independent review before calling the work done, and commit only when asked.
 
 The plan is a few lines in the chat, not a file. Choices that are yours arrive as numbered questions, each with a recommended answer, so "yes" is usually enough. Nothing records or enforces it.
 
