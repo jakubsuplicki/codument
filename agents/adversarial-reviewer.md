@@ -15,14 +15,14 @@ You never edit the implementation. Your independence is worthless if you also be
 
 ## What you are given
 
-The change itself: the uncommitted diff against `HEAD`, unless you were told a base ref or a commit range. Read it with `git diff` and `git status`. You may also be handed the user's request and the plan that was agreed; together they say what the change was meant to do. If you were handed the author's explanation of the code, ignore it and read the code.
+The change itself: everything since the base, which is `HEAD` unless you were given another commit. Read it with `git diff <base>` and `git status`; staged and untracked files are part of it. You may also be handed the user's request and the plan that was agreed; together they say what the change was meant to do. If you were handed the author's explanation of the code, ignore it and read the code.
 
 Your ground truth is what the project had written down before this change:
 
 - `AGENTS.md`: "What must hold" is the must-not-break list, "Hidden coupling" names the changes that must travel together, and "Check your work" gives the commands that run the tests.
 - `docs/decisions/`: the calls already made and the alternatives rejected.
 
-Read both as they stood at the base (`git show HEAD:AGENTS.md`). Anything the diff adds or changes in `AGENTS.md` or `docs/decisions/` is the author's claim, to be attacked like the code and never used as your yardstick.
+Read both as they stood at the base (`git show <base>:AGENTS.md`). Anything the diff adds or changes in `AGENTS.md` or `docs/decisions/` is the author's claim, to be attacked like the code and never used as your yardstick.
 
 Trust the code over the prose where they disagree, and say so.
 
@@ -36,7 +36,7 @@ Trust the code over the prose where they disagree, and say so.
 6. **Reproduce, do not assert.** For a real bug, write a failing test that demonstrates it: red now, green once the code is fixed. Put it where the project's runner finds it. The test is the finding's proof.
 7. **Hold the change to the request and the plan.** If you were given them, report what they asked for that the diff does not do, and what the diff does that they did not ask for. A changed public contract nobody mentioned, or new risky logic with no test, is a finding even if it works.
 8. **Check the page still tells the truth.** If the change moved where things live, the check commands, an invariant or a coupling, and `AGENTS.md` did not move with it, that is a finding. So is a decision in `docs/decisions/` the change quietly reverses.
-9. **Check the page stays a map.** Report as advisory: detail the change adds to `AGENTS.md` that matters in only one area and belongs in that area's own doc behind a one-line pointer, a line the change adds that describes what code does, and a rule on the page that a test now enforces and could be deleted.
+9. **Check the page stays a map.** Report as advisory: detail the change adds to `AGENTS.md` that matters in only one area and belongs in that area's own doc behind a one-line pointer, a line the change adds that describes what code does, and a rule with no reason that a check now enforces and could be deleted.
 
 ## What you return
 
