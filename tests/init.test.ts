@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { init, pkgRoot } from "../src/init.js";
+import { init, pkgRoot, update } from "../src/init.js";
 
 const read = (...parts: string[]) => readFileSync(join(...parts), "utf8");
 const tmp = () => mkdtempSync(join(tmpdir(), "codument-"));
@@ -121,6 +121,149 @@ describe("init", () => {
     assert.ok(note("see `@AGENTS.md.bak`"));
     assert.ok(!note("my own instructions\n@AGENTS.md\n"));
     assert.ok(!note("@./AGENTS.md\r\n"));
+  });
+});
+
+describe("update", () => {
+  const rules = section(template, "How to work");
+  const reviewer = ".claude/agents/adversarial-reviewer.md";
+  /** A filled-in page with the given working rules and whatever follows them. */
+  const page = (howToWork: string, after = "\n", eol = "\n") =>
+    `# Mine\n\n## What must hold\n\n- my rule  \n\n## How to work\n\n${howToWork}${after}`.replace(
+      /\n/g,
+      eol,
+    );
+
+  it("replaces the working rules and the reviewers and keeps every other byte of the page", () => {
+    for (const eol of ["\n", "\r\n"]) {
+      // A blank line an editor left indentation on is still the owner's.
+      for (const after of [
+        "",
+        "\n",
+        "\n\n\n## Mine too\n\nlast line",
+        "\n \t\n## Mine too",
+        "\n\n  \n",
+      ]) {
+        const root = tmp();
+        mkdirSync(join(root, ".claude", "agents"), { recursive: true });
+        writeFileSync(join(root, "AGENTS.md"), page("- an old rule\n\nvoilà \t", after, eol));
+        writeFileSync(join(root, reviewer), "an old reviewer");
+
+        update(root);
+
+        assert.equal(read(root, "AGENTS.md"), page(rules, after, eol));
+        for (const name of readdirSync(join(pkgRoot, "agents"))) {
+          assert.equal(read(root, ".claude", "agents", name), read(pkgRoot, "agents", name));
+        }
+      }
+    }
+  });
+
+  it("keeps the owner's bytes when the page is not saved as UTF-8", () => {
+    // Older Windows editors save in the ANSI code page, where "é" is the single byte 0xE9.
+    const root = tmp();
+    const mine = Buffer.concat([Buffer.from("# Caf"), Buffer.from([0xe9]), Buffer.from("\n\n")]);
+    writeFileSync(
+      join(root, "AGENTS.md"),
+      Buffer.concat([mine, Buffer.from("## How to work\n\n- an old rule\n")]),
+    );
+
+    update(root);
+
+    const after = readFileSync(join(root, "AGENTS.md"));
+    assert.deepEqual([...after.subarray(0, mine.length)], [...mine]);
+    assert.equal(
+      after.subarray(mine.length).toString(),
+      `## How to work
+
+${rules}
+`,
+    );
+  });
+
+  it("changes nothing on a second run, whatever line endings git checked out", () => {
+    const root = tmp();
+    init(root);
+    const crlf = read(root, reviewer).replace(/\r?\n/g, "\r\n");
+    writeFileSync(join(root, reviewer), crlf);
+
+    const lines = update(root);
+
+    assert.ok(
+      lines.every((line) => line.startsWith("kept")),
+      lines.join("\n"),
+    );
+    assert.equal(read(root, reviewer), crlf);
+    assert.equal(read(root, "AGENTS.md"), template);
+  });
+
+  it("changes nothing in a project the kit did not set up", () => {
+    const empty = tmp();
+    const none = cli(empty, "update");
+    assert.equal(none.status, 1);
+    assert.match(none.stdout, /Upgrading from 0\.21/);
+    assert.deepEqual(readdirSync(empty), []);
+
+    const old = tmp();
+    const oldPage = "# A page from 0.21\n\n## How to work here\n";
+    mkdirSync(join(old, ".claude", "agents"), { recursive: true });
+    writeFileSync(join(old, "AGENTS.md"), oldPage);
+    writeFileSync(join(old, reviewer), "mine");
+
+    const run = cli(old, "update");
+
+    assert.equal(run.status, 1);
+    assert.match(run.stdout, /Upgrading from 0\.21/);
+    assert.equal(read(old, "AGENTS.md"), oldPage);
+    assert.deepEqual(readdirSync(join(old, ".claude", "agents")), ["adversarial-reviewer.md"]);
+    assert.equal(read(old, reviewer), "mine");
+  });
+
+  it("never writes through a link", (t) => {
+    const root = tmp();
+    const outside = tmp();
+    symlinkSync(outside, join(root, ".claude"), "junction");
+    writeFileSync(join(root, "real.md"), page("- an old rule"));
+    let fileLinks = true;
+    try {
+      symlinkSync("real.md", join(root, "AGENTS.md"), "file");
+    } catch {
+      fileLinks = false; // Windows without the symlink privilege
+      writeFileSync(join(root, "AGENTS.md"), page("- an old rule"));
+    }
+
+    update(root);
+
+    assert.deepEqual(readdirSync(outside), []);
+    if (!fileLinks) return t.diagnostic("file symlinks unavailable; checked the junction only");
+    assert.equal(read(root, "real.md"), page("- an old rule"));
+  });
+
+  it("says the replaced text is gone even when a later write fails", () => {
+    const root = tmp();
+    writeFileSync(join(root, "AGENTS.md"), page("- an old rule"));
+    writeFileSync(join(root, ".claude"), "a file where the folder should go");
+
+    const run = cli(root, "update");
+
+    assert.equal(run.status, 1);
+    assert.match(run.stdout, /wrote {2}AGENTS\.md[\s\S]*failed[\s\S]*git diff/);
+  });
+
+  it("takes no options", () => {
+    const root = tmp();
+    writeFileSync(join(root, "AGENTS.md"), page("- an old rule"));
+
+    // 0.21's README told people to run `codument update --dry-run` first.
+    const refused = cli(root, "update", "--dry-run");
+    assert.equal(refused.status, 1);
+    assert.match(refused.stderr, /Unknown option "--dry-run".*0\.21/);
+    // "" is what a hook passes for `codument update "$FLAGS"` when the variable is unset.
+    for (const option of ["--force", ""]) assert.equal(cli(root, "update", option).status, 1);
+    assert.equal(read(root, "AGENTS.md"), page("- an old rule"));
+
+    assert.equal(cli(root, "update").status, 0);
+    assert.equal(read(root, "AGENTS.md"), page(rules));
   });
 });
 

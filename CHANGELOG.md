@@ -12,6 +12,14 @@ overhead than help and is removed; see
 [docs/decisions/001-a-kit-not-a-gate.md](docs/decisions/001-a-kit-not-a-gate.md).
 This is a breaking release.
 
+### Added
+
+- `codument update` replaces the two reviewers and the "How to work" section of
+  `AGENTS.md` with the current version's and leaves the rest of the page as it
+  is. It overwrites edits made to that text, and changes nothing in a project
+  whose page has no such section; see
+  [docs/decisions/003-update-overwrites-the-kits-own-text.md](docs/decisions/003-update-overwrites-the-kits-own-text.md).
+
 ### Changed
 
 - `codument init` now writes four files: a one-page `AGENTS.md` template, a
@@ -33,7 +41,7 @@ This is a breaking release.
 ### Removed
 
 - Every command except `init`: `doctor`, `review`, `verify`, `ack`, `audit`,
-  `scan`, `adopt`, `update`, `map`, `context`, `steps`, `work`, `watch`,
+  `scan`, `adopt`, the old `update`, `map`, `context`, `steps`, `work`, `watch`,
   `report`, `hooks`, `feed`, `cost`, `emit`, `benchmark`, `demo` and `run`.
 - The source-to-doc registry, the drift gate and the language adapters.
 - Plan approval, acknowledgments, work state and recorded review artifacts.

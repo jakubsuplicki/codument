@@ -26,8 +26,9 @@ are credited unless they prefer to remain anonymous.
 ## Scope
 
 Codument runs locally, makes no network requests and invokes no AI model. Its
-one command, `init`, writes `AGENTS.md`, `CLAUDE.md` and two files under
-`.claude/agents/` in the directory it is run from, and never writes through a
-symlink. The most relevant class of
-issue is therefore writing outside that directory, or overwriting a file it
-said it would keep.
+two commands, `init` and `update`, write `AGENTS.md`, `CLAUDE.md` and two
+files under `.claude/agents/` in the directory they are run from, and never
+write through a symlink. The most relevant class of issue is therefore writing
+outside that directory, or overwriting something they said they would keep:
+for `init` an existing file, for `update` the page outside its "How to work"
+section.

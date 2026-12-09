@@ -29,6 +29,6 @@ The registry, the drift gate, the language parsers, plan approval, acknowledgmen
 
 ## Consequences
 
-- Projects on 0.21 or earlier keep working at their pinned version. Upgrading removes every command except `init`.
+- Projects on 0.21 or earlier keep working at their pinned version. Upgrading removes every command they had except `init`.
 - The 24 decisions and the feature docs that described the removed machinery are in git history up to the 0.21.0 release commit, `d38a1d5`.
 - If the kit is ever used mainly with weaker models, the FreeHand result says more structure may pay off again. Revisit then, with a measurement.

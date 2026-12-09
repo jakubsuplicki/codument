@@ -17,6 +17,16 @@ That writes four files and nothing else:
 
 Existing files are kept. `--force` overwrites them, except through a symlink, which `init` never writes through.
 
+## Updating
+
+```bash
+npx codument@latest update
+```
+
+That replaces the kit's own text with the current version's: the two reviewers and the "How to work" section of `AGENTS.md`. The rest of your page is left byte for byte. The section runs from its heading to the next `## ` heading or the end of the file, so keep your own text above it or under a heading of its own.
+
+Nothing records what an earlier version wrote, so edits you made to the replaced text are overwritten. Read `git diff` afterwards and put back what you still want.
+
 ## The page
 
 Agents are good at reading code and bad at guessing what the code does not say. The page holds only that:
@@ -52,7 +62,7 @@ The kit has been tried, not benchmarked. It is built on what other people measur
 
 ## Upgrading from 0.21 or earlier
 
-Every command except `init` is gone. In a project that used an earlier version:
+Every command from those versions except `init` is gone, and `update` now means what is described above; it changes nothing in a project still set up for 0.21. In a project that used an earlier version:
 
 - Remove `codument` calls from CI and from git hooks.
 - Remove the `PostToolUse` hook that runs `check-docs.js` from `.claude/settings.json`.
