@@ -23,6 +23,7 @@ This is a breaking release.
   the change. The code reviewer is given the request and the agreed plan, reads
   the diff itself, and returns findings as text; a finding is proven only by a
   failing test it wrote.
+- The reviewers no longer pin a model; they run on whatever the session uses.
 - The page asks for a short plan in the chat before a feature, with the user's
   choices as numbered questions, and for a commit only when the user asks; see
   [docs/decisions/002-plan-in-the-chat.md](docs/decisions/002-plan-in-the-chat.md).

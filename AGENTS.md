@@ -24,6 +24,7 @@ Words we use: "the page" means a project's `AGENTS.md`; "the kit" means everythi
 - `init` never writes through a symlink or junction, with or without `--force`, because that lands outside the project or on top of the page itself. (test: `tests/init.test.ts`)
 - Nothing the kit ships enforces a process: no gates, approval state or plan files. The plan and the review are rules the agent follows in the chat, because enforced workflow is the overhead that got 0.21 abandoned. (decisions 001 and 002; untested)
 - The template stays one page, because every word of it is read at the start of every session. (test: `tests/init.test.ts`)
+- Nothing the kit ships names a model, because its user may be on any model or not on Claude at all. (test: `tests/init.test.ts`)
 - No runtime dependencies. (untested)
 - Shipped files never refer to a companion product. (test: `tests/oss-hygiene.test.ts`)
 

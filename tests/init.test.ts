@@ -153,6 +153,19 @@ describe("the kit", () => {
     );
   });
 
+  it("names no model in anything it ships", () => {
+    const named: string[] = [];
+    for (const dir of ["agents", "templates", "skills"]) {
+      for (const file of readdirSync(join(pkgRoot, dir), { recursive: true, encoding: "utf8" })) {
+        if (!file.endsWith(".md")) continue;
+        if (/^model:|\b(sonnet|opus|haiku)\b/im.test(read(pkgRoot, dir, file))) {
+          named.push(`${dir}/${file}`);
+        }
+      }
+    }
+    assert.deepEqual(named, []);
+  });
+
   it("ships no skill that routes to a skill it does not ship", () => {
     const shipped = readdirSync(join(pkgRoot, "skills"));
     const missing: string[] = [];
