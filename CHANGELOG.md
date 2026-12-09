@@ -19,9 +19,13 @@ This is a breaking release.
   existing files unless `--force` is given, never writes through a symlink, and no
   longer installs skills, rules,
   hooks or a registry.
-- The reviewers work from the diff, `AGENTS.md` and `docs/decisions/` alone. The
-  code reviewer returns findings as text; a finding is proven only by a failing
-  test it wrote.
+- The reviewers work from `AGENTS.md` and `docs/decisions/` as they stood before
+  the change. The code reviewer is given the request and the agreed plan, reads
+  the diff itself, and returns findings as text; a finding is proven only by a
+  failing test it wrote.
+- The page asks for a short plan in the chat before a feature, with the user's
+  choices as numbered questions, and for a commit only when the user asks; see
+  [docs/decisions/002-plan-in-the-chat.md](docs/decisions/002-plan-in-the-chat.md).
 - The craft skills stay in `skills/` and are copied by hand.
 - No runtime dependencies.
 

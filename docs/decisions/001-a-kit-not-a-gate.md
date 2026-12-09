@@ -17,7 +17,7 @@ Three pieces of evidence pointed the same way:
 Codument ships only what an agent cannot get by reading the code, and nothing that decides for the model:
 
 - a one-page `AGENTS.md`: where things live, how to check work, what must hold, hidden coupling, and a few working rules;
-- two independent reviewers, for plans and for code, that work from the diff and the written invariants. Independent review is the one part of the old loop kept as a rule;
+- two independent reviewers, for plans and for code, that work from the diff and the written invariants. Independent review and a short plan in the chat (decision 002) are the parts of the old loop kept as rules;
 - decisions as plain markdown.
 
 The registry, the drift gate, the language parsers, plan approval, acknowledgments, work state, cost tracking and the benchmarks were deleted.

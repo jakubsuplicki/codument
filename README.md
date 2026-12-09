@@ -1,6 +1,6 @@
 # Codument
 
-A small kit that makes a coding agent effective in your repository: one page of context it cannot get from the code, and an independent reviewer before every commit.
+A small kit that makes a coding agent effective in your repository: one page of context it cannot get from the code, a short plan before each feature, and an independent review before the work is called done.
 
 ```bash
 npx codument init
@@ -26,7 +26,9 @@ Agents are good at reading code and bad at guessing what the code does not say. 
 3. **What must hold.** Invariants, forbidden moves, and why, each linked to the test that enforces it. It grows from incidents: when you correct the agent on something that would happen again, the correction goes here as one line with its reason.
 4. **Hidden coupling.** "Change X and you must also change Y", for what the compiler will not catch.
 
-It ends with a few working rules: write the least code that fully solves the problem, fix bugs at the root, prove new logic with a test, and get an independent review before committing.
+It ends with a few working rules: write the least code that fully solves the problem, fix bugs at the root, prove new logic with a test, plan a feature in the chat and ask only the choices that are yours, get an independent review before calling the work done, and commit only when asked.
+
+The plan is a few lines in the chat, not a file. Choices that are yours arrive as numbered questions, each with a recommended answer, so "yes" is usually enough. Nothing records or enforces it.
 
 The page has no word limit. It stays a map by splitting: when a topic outgrows a few lines, or matters in only one area, it moves to its own doc beside that code and the page keeps one line saying when to read it. A line is deleted when a test now enforces it or the thing it describes is gone. The reviewer flags detail piling up on the page.
 
@@ -34,7 +36,7 @@ Decisions go in `docs/decisions/`, one short file each, with the alternative tha
 
 ## The reviewers
 
-Both run in a fresh context and never see the author's reasoning. Both are told that "nothing found" is a correct result and that an ungrounded finding is worse than none.
+Both run in a fresh context and never see the author's reasoning. The reviewer is given your request and the agreed plan, reads the diff itself, and holds the change to both. Both are told that "nothing found" is a correct result and that an ungrounded finding is worse than none.
 
 In Claude Code they are picked up from `.claude/agents/` automatically. In another agent, point it at those two files.
 
@@ -46,7 +48,7 @@ In Claude Code they are picked up from `.claude/agents/` automatically. In anoth
 
 Through 0.21 Codument was a change-control layer: a registry mapping source files to docs, a drift gate, and a mandatory plan, approve, verify loop. It became more overhead than help and was removed. The reasoning and the evidence are in [docs/decisions/001-a-kit-not-a-gate.md](docs/decisions/001-a-kit-not-a-gate.md).
 
-The kit itself has not been benchmarked. It is built on what other people measured and on what stopped working here.
+The kit has been tried, not benchmarked. It is built on what other people measured, on what stopped working here, and on cold trial runs in a demo project ([decision 002](docs/decisions/002-plan-in-the-chat.md)).
 
 ## Upgrading from 0.21 or earlier
 
