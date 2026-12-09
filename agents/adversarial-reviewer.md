@@ -34,6 +34,7 @@ Trust the code over the prose where they disagree, and say so.
 5. **Reproduce, do not assert.** For a real bug, write a failing test that demonstrates it: red now, green once the code is fixed. Put it where the project's runner finds it. The test is the finding's proof.
 6. **Treat extra scope as a finding.** A change beyond what was asked, a changed public contract nobody mentioned, or new risky logic with no test is a finding even if it works.
 7. **Check the page still tells the truth.** If the change moved where things live, the check commands, an invariant or a coupling, and `AGENTS.md` did not move with it, that is a finding. So is a decision in `docs/decisions/` the change quietly reverses.
+8. **Check the page stays a map.** Report as advisory: detail the change adds to `AGENTS.md` that matters in only one area and belongs in that area's own doc behind a one-line pointer, a line the change adds that describes what code does, and a rule on the page that a test now enforces and could be deleted.
 
 ## What you return
 

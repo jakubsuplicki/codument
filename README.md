@@ -28,6 +28,8 @@ Agents are good at reading code and bad at guessing what the code does not say. 
 
 It ends with a few working rules: write the least code that fully solves the problem, fix bugs at the root, prove new logic with a test, and get an independent review before committing.
 
+The page has no word limit. It stays a map by splitting: when a topic outgrows a few lines, or matters in only one area, it moves to its own doc beside that code and the page keeps one line saying when to read it. A line is deleted when a test now enforces it or the thing it describes is gone. The reviewer flags detail piling up on the page.
+
 Decisions go in `docs/decisions/`, one short file each, with the alternative that was rejected. Nothing else is documented, because docs that describe what code does go stale and the agent reads the code anyway.
 
 ## The reviewers
