@@ -4,13 +4,14 @@
 
 <!-- One page, read at the start of every session. Keep only what an agent cannot get
      by reading the code. An agent filling this in marks every rule or reason it
-     inferred with "(inferred)" and lists them for the owner to confirm. Delete this
-     comment once the owner has confirmed the page. -->
+     inferred with "(inferred)" and lists them for the owner to confirm. Delete any
+     line you have nothing real to put in, and this comment once the owner has
+     confirmed the page. -->
 
 ## Where things live
 
-- `<folder>/`: <what it owns>
-- `<folder>/`: <what it owns>. Before changing it, read `<doc>`.
+- `<folder or file>`: <only what its name does not tell you>
+- `<folder or file>`: <the same>. Before changing it, read `<doc>`.
 
 Words we use: "<domain term>" means `<path or name in code>`.
 

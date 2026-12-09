@@ -21,7 +21,7 @@ Existing files are kept. `--force` overwrites them, except through a symlink, wh
 
 Agents are good at reading code and bad at guessing what the code does not say. The page holds only that:
 
-1. **Where things live.** One line per folder, plus your domain words mapped to their names in code. A folder that needs more points to its own doc, so the page stays short.
+1. **Where things live.** One line per folder or file, saying only what its name does not, plus your domain words mapped to their names in code. A folder that needs more points to its own doc, so the page stays short.
 2. **Check your work.** The command for one test file in seconds, and the full check before a commit.
 3. **What must hold.** Invariants, forbidden moves, and why, each linked to the test that enforces it. It grows from incidents: when you correct the agent on something that would happen again, the correction goes here as one line with its reason.
 4. **Hidden coupling.** "Change X and you must also change Y", for what the compiler will not catch.
