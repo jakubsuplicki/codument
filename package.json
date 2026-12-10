@@ -1,6 +1,6 @@
 {
   "name": "codument",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "A small kit for AI coding agents: a one-page AGENTS.md, independent reviewers, and plain decision docs.",
   "type": "module",
   "bin": {

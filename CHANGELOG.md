@@ -7,6 +7,8 @@ remains pre-1.0.
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-11
+
 Codument is rewritten as a small kit. The change-control layer became more
 overhead than help and is removed; see
 [docs/decisions/001-a-kit-not-a-gate.md](docs/decisions/001-a-kit-not-a-gate.md).
