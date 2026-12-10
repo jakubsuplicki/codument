@@ -1,10 +1,11 @@
 # Codument
 
-A small kit that makes a coding agent effective in a repository: a one-page `AGENTS.md`, two independent reviewers, and plain decision docs. `npx codument init` writes it into a project and `codument update` refreshes the kit's own text there; it is published on npm.
+A small kit that makes a coding agent effective in a repository: a one-page `AGENTS.md`, a command for the agent to draft it, two independent reviewers, and plain decision docs. `npx codument init` writes it into a project and `codument update` refreshes the kit's own text there; it is published on npm.
 
 ## Where things live
 
 - `templates/AGENTS.md`: the page `init` writes. This is the product.
+- `templates/fill-page.md`: the `/fill-page` command `init` writes to `.claude/skills/fill-page/`, which tells an agent how to draft the page.
 - `agents/`: the two reviewer prompts `init` copies into `.claude/agents/`. This repo's own `.claude/` is untracked, so after cloning run `npx tsx src/cli.ts init` to get them.
 - `src/`: the whole CLI. `init.ts` holds both commands, `cli.ts` parses arguments.
 - `skills/`: optional craft skills. Nothing installs them; people copy the ones they want.
@@ -22,7 +23,7 @@ Words we use: "the page" means a project's `AGENTS.md`; "the kit" means everythi
 
 - `init` never overwrites an existing file unless `--force` is given, because the page is hand-written by its owner once filled in. (test: `tests/init.test.ts`)
 - Neither command writes through a symlink or junction, with or without `--force`, because that lands outside the project or on top of the page itself. (test: `tests/init.test.ts`)
-- `update` replaces only the kit's own text, the reviewers and the "How to work" section, and no other byte of the page, because the rest is the owner's. It keeps no record of what it wrote, so it overwrites the owner's edits to that text. (decision 003; test: `tests/init.test.ts`)
+- `update` replaces only the kit's own text, the reviewers, `/fill-page` and the "How to work" section, and no other byte of the page, because the rest is the owner's. It keeps no record of what it wrote, so it overwrites the owner's edits to that text. (decision 003; test: `tests/init.test.ts`)
 - `update` changes nothing in a project whose page has no "How to work" section, because 0.21 had another command of that name and old hooks may still call it. (test: `tests/init.test.ts`)
 - Nothing the kit ships enforces a process: no gates, approval state or plan files. The plan and the review are rules the agent follows in the chat, because enforced workflow is the overhead that got 0.21 abandoned. (decisions 001 and 002; untested)
 - The template stays one page, because every word of it is read at the start of every session. (test: `tests/init.test.ts`)
@@ -35,7 +36,7 @@ Decisions live in `docs/decisions/`, one short file each: what was decided, why,
 ## Hidden coupling
 
 - Change "How to work" in `templates/AGENTS.md` and you must make the same change below; a test compares them.
-- Rename a section heading in `templates/AGENTS.md` and you must update both prompts in `agents/`, which cite the headings by name. Never rename "How to work": `update` finds the section by that heading in every project already set up.
+- Rename a section heading in `templates/AGENTS.md` and you must update both prompts in `agents/`, which cite the headings by name, and `templates/fill-page.md`, which a test checks. Never rename "How to work": `update` finds the section by that heading in every project already set up.
 - Add a top-level folder that `init` reads and you must also list it under `files` in `package.json`, or the published package breaks while local runs pass.
 - Change the version in `package.json` and you must also change it in both places in `package-lock.json`, then add the changelog section.
 

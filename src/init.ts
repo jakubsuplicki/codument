@@ -13,13 +13,18 @@ const lf = (text: string) => text.replace(/\r\n/g, "\n");
 const bytes = (text: string) => Buffer.from(text).toString("latin1");
 const template = () => readFileSync(join(pkgRoot, "templates", "AGENTS.md"), "utf8");
 
-/** The reviewers, each at the path it is written to in a project. */
-function reviewers(): File[] {
+/** The reviewers and the fill command, each at the path it is written to in a project. */
+function kitFiles(): File[] {
   const dir = join(pkgRoot, "agents");
-  return readdirSync(dir).map((name) => [
-    `.claude/agents/${name}`,
-    readFileSync(join(dir, name), "utf8"),
-  ]);
+  return [
+    ...readdirSync(dir).map(
+      (name): File => [`.claude/agents/${name}`, readFileSync(join(dir, name), "utf8")],
+    ),
+    [
+      ".claude/skills/fill-page/SKILL.md",
+      readFileSync(join(pkgRoot, "templates", "fill-page.md"), "utf8"),
+    ],
+  ];
 }
 
 /**
@@ -75,7 +80,7 @@ function write(
 export function init(root: string, force = false): string[] {
   const lines = write(
     root,
-    [["AGENTS.md", template()], ["CLAUDE.md", "@AGENTS.md\n"], ...reviewers()],
+    [["AGENTS.md", template()], ["CLAUDE.md", "@AGENTS.md\n"], ...kitFiles()],
     () => !force && "already exists; --force overwrites it",
   );
 
@@ -89,9 +94,9 @@ export function init(root: string, force = false): string[] {
 }
 
 /**
- * Brings the kit's own text in `root` up to this version: the reviewers and the
- * "How to work" section of the page. Edits the owner made to that text are
- * overwritten; every other byte of the page is the owner's and stays. A project
+ * Brings the kit's own text in `root` up to this version: the reviewers, the fill
+ * command and the "How to work" section of the page. Edits the owner made to that
+ * text are overwritten; every other byte of the page is the owner's and stays. A project
  * whose page has no such section was not set up by `init` and is left untouched.
  */
 export function update(root: string): string[] {
@@ -111,9 +116,9 @@ export function update(root: string): string[] {
     root,
     [
       ["AGENTS.md", page.replace(HOW_TO_WORK, () => fresh)],
-      ...reviewers().map(([path, content]): File => [path, bytes(content)]),
+      ...kitFiles().map(([path, content]): File => [path, bytes(content)]),
     ],
-    // Git may have checked the reviewers out with other line endings; that is not a change.
+    // Git may have checked these files out with other line endings; that is not a change.
     (file, content) => lf(readFileSync(file, "latin1")) === lf(content) && "already current",
     "latin1",
   );

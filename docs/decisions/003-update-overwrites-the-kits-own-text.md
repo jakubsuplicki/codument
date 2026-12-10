@@ -8,7 +8,7 @@ Decided 2026-12-09.
 
 ## Decision
 
-- `codument update` replaces the two reviewers and the "How to work" section of `AGENTS.md` with the current version's. That text is the kit's. Every other byte of the page is the owner's and stays, line endings included.
+- `codument update` replaces the two reviewers, `/fill-page` (decision 005) and the "How to work" section of `AGENTS.md` with the current version's. That text is the kit's. Every other byte of the page is the owner's and stays, line endings included.
 - It always overwrites, including edits the owner made to that text, and tells the owner to read `git diff`. Nothing records what an earlier version wrote, so it cannot tell an owner's edit from an older version of the kit.
 - The section runs from its heading to the next `## ` heading or the end of the file. Text the owner put below the rules without a `## ` heading of its own is inside it and is replaced.
 - The page is edited as bytes, because the owner may not have saved it as UTF-8.

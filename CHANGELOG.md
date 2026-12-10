@@ -14,19 +14,25 @@ This is a breaking release.
 
 ### Added
 
-- `codument update` replaces the two reviewers and the "How to work" section of
-  `AGENTS.md` with the current version's and leaves the rest of the page as it
+- `/fill-page`, a command `init` writes to `.claude/skills/fill-page/SKILL.md`.
+  The owner runs it in their agent, which drafts `AGENTS.md` from the
+  repository, marks every rule or reason it inferred, and lists those for the
+  owner to confirm. Run again, it proposes and never changes a confirmed line;
+  see
+  [docs/decisions/005-the-agent-fills-the-page.md](docs/decisions/005-the-agent-fills-the-page.md).
+- `codument update` replaces the two reviewers, `/fill-page` and the "How to
+  work" section of `AGENTS.md` with the current version's and leaves the rest of the page as it
   is. It overwrites edits made to that text, and changes nothing in a project
   whose page has no such section; see
   [docs/decisions/003-update-overwrites-the-kits-own-text.md](docs/decisions/003-update-overwrites-the-kits-own-text.md).
 
 ### Changed
 
-- `codument init` now writes four files: a one-page `AGENTS.md` template, a
-  `CLAUDE.md` that imports it, and the two independent reviewers. It keeps
-  existing files unless `--force` is given, never writes through a symlink, and no
-  longer installs skills, rules,
-  hooks or a registry.
+- `codument init` now writes five files: a one-page `AGENTS.md` template, a
+  `CLAUDE.md` that imports it, the two independent reviewers and `/fill-page`.
+  It keeps existing files unless `--force` is given, never writes through a
+  symlink, and no longer installs the workflow skills, rules, hooks or a
+  registry.
 - The reviewers work from `AGENTS.md` and `docs/decisions/` as they stood before
   the change. The code reviewer is given the request and the agreed plan, reads
   the diff itself, and returns findings as text; a finding is proven only by a

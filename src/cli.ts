@@ -1,14 +1,15 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { init, pkgRoot, update } from "./init.js";
 
 const HELP = `codument <command>
 
-  init [--force]   Write AGENTS.md, CLAUDE.md and the two independent reviewers
-                   into this project. Existing files are kept unless --force.
-  update           Replace the reviewers and the "How to work" section of
-                   AGENTS.md with this version's, including your edits to
-                   them. The rest of the page is kept.
+  init [--force]   Write AGENTS.md, CLAUDE.md, the two independent reviewers
+                   and the /fill-page command into this project. Existing
+                   files are kept unless --force.
+  update           Replace the reviewers, the /fill-page command and the
+                   "How to work" section of AGENTS.md with this version's,
+                   including your edits to them. The rest of the page is kept.
   --version        Print the version.
 `;
 
@@ -24,7 +25,14 @@ if (!command || [command, ...flags].some((arg) => arg === "--help" || arg === "-
   for (const line of lines) console.log(line);
   if (lines.some((line) => line.startsWith("failed"))) process.exitCode = 1;
   else if (command === "init") {
-    console.log("\nNext: fill in AGENTS.md. It is one page; keep it that way.");
+    // A linked .claude/ is kept, so the command may not be there to run.
+    console.log(
+      existsSync(".claude/skills/fill-page/SKILL.md")
+        ? "\nNext: run /fill-page in your coding agent, or ask it to follow" +
+            "\n.claude/skills/fill-page/SKILL.md. It drafts AGENTS.md from the code" +
+            "\nand lists what it guessed for you to confirm."
+        : "\nNext: fill in AGENTS.md. It is one page; keep it that way.",
+    );
   }
   if (command === "update" && lines.some((line) => line.startsWith("wrote"))) {
     console.log("\nNext: read `git diff`. Edits you had made to the replaced text are gone.");

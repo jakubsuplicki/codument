@@ -17,6 +17,8 @@ import { init, pkgRoot, update } from "../src/init.js";
 const read = (...parts: string[]) => readFileSync(join(...parts), "utf8");
 const tmp = () => mkdtempSync(join(tmpdir(), "codument-"));
 const template = read(pkgRoot, "templates", "AGENTS.md");
+const fill = ".claude/skills/fill-page/SKILL.md";
+const fillText = read(pkgRoot, "templates", "fill-page.md");
 
 /** Runs the real CLI entry point from `cwd`. */
 function cli(cwd: string, ...args: string[]) {
@@ -36,7 +38,7 @@ function section(markdown: string, heading: string): string {
 }
 
 describe("init", () => {
-  it("writes the page, the Claude import and both reviewers into an empty project", () => {
+  it("writes the page, the Claude import, both reviewers and the fill command into an empty project", () => {
     const root = tmp();
     const lines = init(root);
 
@@ -46,13 +48,15 @@ describe("init", () => {
       "adversarial-planner.md",
       "adversarial-reviewer.md",
     ]);
+    assert.equal(read(root, fill), fillText);
     assert.ok(lines.every((line) => line.startsWith("wrote")));
   });
 
   it("never overwrites an existing file unless forced", () => {
     const root = tmp();
     mkdirSync(join(root, ".claude", "agents"), { recursive: true });
-    const mine = ["AGENTS.md", "CLAUDE.md", ".claude/agents/adversarial-reviewer.md"];
+    mkdirSync(join(root, ".claude", "skills", "fill-page"), { recursive: true });
+    const mine = ["AGENTS.md", "CLAUDE.md", ".claude/agents/adversarial-reviewer.md", fill];
     for (const path of mine) writeFileSync(join(root, path), "mine\n@AGENTS.md");
 
     init(root);
@@ -110,6 +114,16 @@ describe("init", () => {
     assert.match(run.stdout, /failed \.claude\/agents\/adversarial-reviewer\.md/);
   });
 
+  it("points at /fill-page only when the command is there to run", () => {
+    assert.match(cli(tmp(), "init").stdout, /run \/fill-page/);
+
+    const root = tmp();
+    symlinkSync(tmp(), join(root, ".claude"), "junction");
+    const run = cli(root, "init");
+    assert.doesNotMatch(run.stdout, /\/fill-page in your/);
+    assert.match(run.stdout, /Next: fill in AGENTS\.md/);
+  });
+
   it("says so when a kept CLAUDE.md does not import the page", () => {
     const note = (content: string) => {
       const root = tmp();
@@ -134,7 +148,7 @@ describe("update", () => {
       eol,
     );
 
-  it("replaces the working rules and the reviewers and keeps every other byte of the page", () => {
+  it("replaces the working rules, the reviewers and the fill command and keeps every other byte of the page", () => {
     for (const eol of ["\n", "\r\n"]) {
       // A blank line an editor left indentation on is still the owner's.
       for (const after of [
@@ -148,6 +162,8 @@ describe("update", () => {
         mkdirSync(join(root, ".claude", "agents"), { recursive: true });
         writeFileSync(join(root, "AGENTS.md"), page("- an old rule\n\nvoilà \t", after, eol));
         writeFileSync(join(root, reviewer), "an old reviewer");
+        mkdirSync(join(root, ".claude", "skills", "fill-page"), { recursive: true });
+        writeFileSync(join(root, fill), "an old fill command");
 
         update(root);
 
@@ -155,6 +171,7 @@ describe("update", () => {
         for (const name of readdirSync(join(pkgRoot, "agents"))) {
           assert.equal(read(root, ".claude", "agents", name), read(pkgRoot, "agents", name));
         }
+        assert.equal(read(root, fill), fillText);
       }
     }
   });
@@ -195,6 +212,16 @@ ${rules}
     );
     assert.equal(read(root, reviewer), crlf);
     assert.equal(read(root, "AGENTS.md"), template);
+  });
+
+  it("adds the fill command to a project set up before it shipped", () => {
+    const root = tmp();
+    writeFileSync(join(root, "AGENTS.md"), page(rules));
+
+    const lines = update(root);
+
+    assert.equal(read(root, fill), fillText);
+    assert.ok(lines.includes(`wrote  ${fill}`), lines.join("\n"));
   });
 
   it("changes nothing in a project the kit did not set up", () => {
@@ -294,6 +321,14 @@ describe("the kit", () => {
       section(read(pkgRoot, "AGENTS.md"), "How to work"),
       section(template, "How to work"),
     );
+  });
+
+  it("names every section of the page in the fill command", () => {
+    // Rename a heading in the template and the fill command must follow it.
+    const missing = [...template.matchAll(/^## (.+)$/gm)]
+      .map((m) => m[1].trim())
+      .filter((heading) => !fillText.includes(`**${heading}:**`) && !fillText.includes(`"${heading}"`));
+    assert.deepEqual(missing, []);
   });
 
   it("names no model in anything it ships", () => {

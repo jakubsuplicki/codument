@@ -6,16 +6,25 @@ A small kit that makes a coding agent effective in your repository: one page of 
 npx codument init
 ```
 
-That writes four files and nothing else:
+That writes five files and nothing else:
 
 | File | What it is |
 | --- | --- |
-| `AGENTS.md` | A one-page template for you to fill in. |
+| `AGENTS.md` | A one-page template. Your agent fills it in and you confirm. |
 | `CLAUDE.md` | One line importing `AGENTS.md`, so Claude Code reads it. |
 | `.claude/agents/adversarial-reviewer.md` | Reviews a change. A finding only counts as proven if it comes with a failing test. |
 | `.claude/agents/adversarial-planner.md` | Attacks a plan before anything is built. |
+| `.claude/skills/fill-page/SKILL.md` | `/fill-page`, which has your agent draft the page from the code. |
 
 Existing files are kept. `--force` overwrites them, except through a symlink, which `init` never writes through.
+
+## Filling in the page
+
+Run `/fill-page` in Claude Code. In another agent, ask it to follow `.claude/skills/fill-page/SKILL.md`.
+
+The agent reads the code, the CI config, the docs and the git history, and drafts the page. It runs every command before writing it down, so run it only in a repository whose tests you would run. Every rule or reason it worked out rather than read in the repository ends in "(inferred)", and it finishes with a numbered list of those for you to confirm or correct by number. Once you answer, it drops the marks and deletes the template's comment.
+
+Run it again later and it only proposes: lines that look stale, and new candidates marked "(inferred)". It never changes a line you confirmed.
 
 ## Updating
 
@@ -23,7 +32,7 @@ Existing files are kept. `--force` overwrites them, except through a symlink, wh
 npx codument@latest update
 ```
 
-That replaces the kit's own text with the current version's: the two reviewers and the "How to work" section of `AGENTS.md`. The rest of your page is left byte for byte. The section runs from its heading to the next `## ` heading or the end of the file, so keep your own text above it or under a heading of its own.
+That replaces the kit's own text with the current version's: the two reviewers, `/fill-page` and the "How to work" section of `AGENTS.md`. The rest of your page is left byte for byte. The section runs from its heading to the next `## ` heading or the end of the file, so keep your own text above it or under a heading of its own.
 
 Nothing records what an earlier version wrote, so edits you made to the replaced text are overwritten. Read `git diff` afterwards and put back what you still want.
 
@@ -69,7 +78,7 @@ Every command from those versions except `init` is gone, and `update` now means 
 - Delete the workflow skills from `.claude/skills/` and `.agents/skills/`: `grill-with-docs`, `plan-with-docs`, `work-step`, `review-work`, `commit-work`, `update-docs`, `establish-charter`, `tdd`, `review-codebase`.
 - Delete the old agents from `.claude/agents/`: `code-reviewer.md`, `doc-scanner.md`, `doc-writer.md`.
 - Delete `.claude/rules/documentation.md`, `docs/.registry.json`, `docs/.approvals.json`, `.codument-meta.json`, `.codument-review.json` and the `.codument/` folder.
-- Run `npx codument init --force` to replace `AGENTS.md`, `CLAUDE.md` and the reviewers. Save anything you wrote in the old `AGENTS.md` first.
+- Run `npx codument init --force` to replace `AGENTS.md`, `CLAUDE.md` and the reviewers and add `/fill-page`. Save anything you wrote in the old `AGENTS.md` first, then run `/fill-page` to draft the new one.
 
 Your feature docs are plain markdown and stay as they are. Keep the decisions and invariants in them; the rest can go.
 
