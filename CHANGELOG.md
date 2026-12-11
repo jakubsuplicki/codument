@@ -7,22 +7,6 @@ remains pre-1.0.
 
 ## [Unreleased]
 
-### Changed
-
-- "Report plainly" in "How to work" is now "Reply plainly" and covers every
-  reply: the answer and anything skipped or unchecked within four lines, then
-  detail under "Optional", then questions for the user under "Your call".
-  `codument update` brings it to a project already set up.
-- `adversarial-reviewer` checks that the diff did not weaken the checks: a test
-  deleted, skipped or stripped of assertions, a new suppression comment, a
-  lowered threshold, or a stub left where code should be.
-- Both reviewers keep their own report shape where other instructions ask
-  replies to be shaped another way, and `/fill-page` keeps its ending where the
-  page does, so "Reply plainly" does not squeeze a reviewer's checked list or
-  its findings.
-- The one-page limit on the `AGENTS.md` template is 750 words, up from 700, so
-  a rule can gain a word without another rule losing one.
-
 ## [0.22.0] - 2026-12-11
 
 Codument is rewritten as a small kit. The change-control layer became more
@@ -62,6 +46,17 @@ This is a breaking release.
 - The page asks for a bug to be reproduced with a failing test before the code
   changes; see
   [docs/decisions/004-reproduce-before-fixing.md](docs/decisions/004-reproduce-before-fixing.md).
+- The page asks for replies split by what must be read: the answer and anything
+  skipped or unchecked within four lines, then detail under "Optional", then
+  questions for the user under "Your call".
+- `adversarial-reviewer` checks that the diff did not weaken the checks: a test
+  deleted, skipped or stripped of assertions, a new suppression comment, a
+  lowered threshold, or a stub left where code should be.
+- Both reviewers keep their own report shape where other instructions ask
+  replies to be shaped another way, and `/fill-page` keeps its ending where the
+  page does.
+- A test holds the `AGENTS.md` template to one page, 750 words at most; see
+  [docs/decisions/006-one-page-has-headroom.md](docs/decisions/006-one-page-has-headroom.md).
 - The craft skills stay in `skills/` and are copied by hand.
 - No runtime dependencies.
 
