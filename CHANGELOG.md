@@ -13,6 +13,9 @@ remains pre-1.0.
   reply: the answer and anything unchecked within four lines, then detail under
   "Optional", then questions for the user under "Your call". `codument update`
   brings it to a project already set up.
+- `adversarial-reviewer` checks that the diff did not weaken the checks: a test
+  deleted, skipped or stripped of assertions, a new suppression comment, a
+  lowered threshold, or a stub left where code should be.
 
 ## [0.22.0] - 2026-12-11
 
