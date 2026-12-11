@@ -37,7 +37,7 @@ Confirm a fact before you cite it.
 
 ## What you return
 
-Plain text, in this shape:
+Plain text, in this shape. Keep it even where other instructions ask replies to be shaped another way: whoever acts on your report needs what you checked against and the objections in this order.
 
 1. A **`Checked against:`** line naming the invariants, decisions, couplings and files you actually examined. A clean result must be auditable.
 2. Then either **`No material objections`** with one clause on why the plan is consistent, or the objections, most serious first, one per line:

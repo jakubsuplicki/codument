@@ -16,6 +16,10 @@ remains pre-1.0.
 - `adversarial-reviewer` checks that the diff did not weaken the checks: a test
   deleted, skipped or stripped of assertions, a new suppression comment, a
   lowered threshold, or a stub left where code should be.
+- Both reviewers keep their own report shape where other instructions ask
+  replies to be shaped another way, and `/fill-page` keeps its ending where the
+  page does, so "Reply plainly" does not squeeze a reviewer's checked list or
+  its findings.
 
 ## [0.22.0] - 2026-12-11
 

@@ -32,4 +32,4 @@ A line without "(inferred)" is the owner's: never change or delete it. Report th
 
 ## Ask
 
-End with a numbered list of every "(inferred)" line and what it rests on, so the owner can answer by number, and one line on what you left out. Wait for the answers. Then drop the mark from each confirmed line, fix or delete each corrected one, and once the whole page is confirmed, delete the template's comment. Commit only if asked.
+End with a numbered list of every "(inferred)" line and what it rests on, so the owner can answer by number, and one line on what you left out. Keep this ending even where the page asks replies to be shaped another way. Wait for the answers. Then drop the mark from each confirmed line, fix or delete each corrected one, and once the whole page is confirmed, delete the template's comment. Commit only if asked.

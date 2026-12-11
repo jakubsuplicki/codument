@@ -41,7 +41,7 @@ Trust the code over the prose where they disagree, and say so.
 
 ## What you return
 
-Plain text, in this shape:
+Plain text, in this shape. Keep it even where other instructions ask replies to be shaped another way: whoever acts on your report needs the checked list and the findings in this order.
 
 1. A **`Checked:`** list, one line per invariant, coupling or property you actually verified, each with the command you ran and what it showed. Silence is not a pass; a clean result must be auditable. A claim about how the code behaved before the change needs a run against the base in a separate `git worktree`; never stash or reset the author's working tree.
 2. Then either **`No findings`**, or the findings, most serious first, one per line:
