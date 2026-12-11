@@ -18,7 +18,7 @@ The template's comment already told a filling agent to mark what it inferred (de
 ## Rejected
 
 - **A `codument fill` command that launches an agent.** It would tie the kit to one vendor's CLI, which the "names no model" invariant exists to avoid, and run an agent with write access from `npx`.
-- **The fill rules in the template's comment.** The template is at its one-page cap and every word of it is read each session, and the comment is stripped at session start anyway.
+- **The fill rules in the template's comment.** Every word of the template is read each session, and the comment is stripped at session start anyway.
 - **`init` asking the owner questions.** The owner would still be writing the page, which is what they asked not to do.
 
 ## Consequences

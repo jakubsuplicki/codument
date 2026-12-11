@@ -313,7 +313,7 @@ describe("cli", () => {
 
 describe("the kit", () => {
   it("keeps the template to one page", () => {
-    assert.ok(template.split(/\s+/).length <= 700, "templates/AGENTS.md outgrew one page");
+    assert.ok(template.split(/\s+/).length <= 750, "templates/AGENTS.md outgrew one page");
   });
 
   it("works by the same rules it ships", () => {

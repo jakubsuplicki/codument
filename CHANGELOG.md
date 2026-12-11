@@ -10,9 +10,9 @@ remains pre-1.0.
 ### Changed
 
 - "Report plainly" in "How to work" is now "Reply plainly" and covers every
-  reply: the answer and anything unchecked within four lines, then detail under
-  "Optional", then questions for the user under "Your call". `codument update`
-  brings it to a project already set up.
+  reply: the answer and anything skipped or unchecked within four lines, then
+  detail under "Optional", then questions for the user under "Your call".
+  `codument update` brings it to a project already set up.
 - `adversarial-reviewer` checks that the diff did not weaken the checks: a test
   deleted, skipped or stripped of assertions, a new suppression comment, a
   lowered threshold, or a stub left where code should be.
@@ -20,6 +20,8 @@ remains pre-1.0.
   replies to be shaped another way, and `/fill-page` keeps its ending where the
   page does, so "Reply plainly" does not squeeze a reviewer's checked list or
   its findings.
+- The one-page limit on the `AGENTS.md` template is 750 words, up from 700, so
+  a rule can gain a word without another rule losing one.
 
 ## [0.22.0] - 2026-12-11
 
