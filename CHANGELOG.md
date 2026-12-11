@@ -7,6 +7,13 @@ remains pre-1.0.
 
 ## [Unreleased]
 
+### Changed
+
+- "Report plainly" in "How to work" is now "Reply plainly" and covers every
+  reply: the answer and anything unchecked within four lines, then detail under
+  "Optional", then questions for the user under "Your call". `codument update`
+  brings it to a project already set up.
+
 ## [0.22.0] - 2026-12-11
 
 Codument is rewritten as a small kit. The change-control layer became more
