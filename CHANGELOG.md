@@ -7,6 +7,8 @@ remains pre-1.0.
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-13
+
 ### Changed
 
 - The reviewer is told what in the plan the user approved. It holds a change to
