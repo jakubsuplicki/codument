@@ -25,4 +25,4 @@ The plan had become the author's way to approve its own choices. Decision 002 al
 - The author may still build on its own plan. What changes is that the choices in it reach the user as findings instead of passing unseen.
 - A reviewer under an unapproved plan reports more, and some of it will be choices the user is happy with. That is the cost.
 - The page and the reviewer prompt must both carry this; a test checks the wording on each side.
-- The trial has not been run again with this wording, which decision 002 asks for after a change to the page or the reviewers. Until it is, the only proof is that the words are there.
+- Five runs of the same feature with this wording were read on 2026-12-13. Every author told its reviewer what the user had approved, and in four the final reply put the plan's own choices to the user, each with the reviewer's test. In the fifth the author had shown its plan with two questions and then called the whole plan approved. Those four ended with the reviewer's tests failing until the user answers, and with about three questions each. The full trial against a baseline, which decision 002 asks for, has not been rerun.
