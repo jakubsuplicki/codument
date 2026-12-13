@@ -15,6 +15,9 @@ remains pre-1.0.
   a finding whose choice is the user's. "How to work" asks the author to say
   what was approved, and to ask the user about such a finding. See
   [docs/decisions/007-an-unapproved-plan-is-the-authors-proposal.md](docs/decisions/007-an-unapproved-plan-is-the-authors-proposal.md).
+- "Reply plainly" in "How to work" limits the optional part of a reply to three
+  one-line points, or none. It had no limit, and replies grew long below the
+  four-line answer.
 
 ## [0.22.0] - 2026-12-11
 
