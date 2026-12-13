@@ -14,7 +14,7 @@ The kit was tried cold in a small demo project: one session asked only to fill i
 
 - A feature starts with a short plan in the chat. Choices that are the user's, or hard to undo, are asked as numbered questions with a recommended answer; everything else is a stated assumption. The question format follows the grilling skill in [mattpocock/skills](https://github.com/mattpocock/skills).
 - A pass from `adversarial-planner` is not the user's answer.
-- The reviewer is given the request and the agreed plan, reads the diff itself, and treats anything the diff adds to `AGENTS.md` or `docs/decisions/` as a claim to attack.
+- The reviewer is given the request and the plan, with what in it the user approved (decision 007), reads the diff itself, and treats anything the diff adds to `AGENTS.md` or `docs/decisions/` as a claim to attack.
 - Review happens before the work is reported done, and a commit happens only when the user asks.
 - An agent filling in the page marks what it inferred.
 - The reviewers name no model and run on whatever the session uses. Through 0.21 both were pinned to Sonnet. In the trial the pinned reviewer skipped the run against the old code twice and proved nothing; on the session's model it ran it and proved a bug with two failing tests. The pin also failed outright on a CLI too old to resolve it, and means nothing outside Claude Code.

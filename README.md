@@ -55,7 +55,7 @@ Decisions go in `docs/decisions/`, one short file each, with the alternative tha
 
 ## The reviewers
 
-Both run in a fresh context and never see the author's reasoning. The reviewer is given your request and the agreed plan, reads the diff itself, and holds the change to both. Both are told that "nothing found" is a correct result and that an ungrounded finding is worse than none.
+Both run in a fresh context and never see the author's reasoning. The reviewer is given your request and the plan, is told what in that plan you approved, reads the diff itself, and holds the change to both. What you did not approve is the author's proposal: a change to existing behaviour that only the plan asked for comes back to you as a question. Both are told that "nothing found" is a correct result and that an ungrounded finding is worse than none.
 
 In Claude Code they are picked up from `.claude/agents/` automatically. In another agent, point it at those two files.
 

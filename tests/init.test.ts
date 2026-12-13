@@ -323,6 +323,19 @@ describe("the kit", () => {
     );
   });
 
+  it("tells the reviewer whether the user approved the plan, and the reviewer acts on it", () => {
+    // The page makes the author say it; the reviewer prompt says what follows. One
+    // without the other does nothing (decision 007).
+    const page = section(template, "How to work");
+    assert.match(page, /what in it the user approved/);
+    assert.match(page, /ask the user where it says the choice is theirs/);
+    const reviewer = read(pkgRoot, "agents", "adversarial-reviewer.md");
+    assert.match(reviewer, /Everything else in the plan[^.]*is the author's proposal/);
+    assert.match(reviewer, /unless the request or a part of the plan the user approved asked for it/);
+    assert.match(reviewer, /even when the plan lists it as accepted[^.]*the choice is the user's/);
+    assert.doesNotMatch(reviewer, /plan that was agreed|agreed plan/);
+  });
+
   it("names every section of the page in the fill command", () => {
     // Rename a heading in the template and the fill command must follow it.
     const missing = [...template.matchAll(/^## (.+)$/gm)]

@@ -7,6 +7,15 @@ remains pre-1.0.
 
 ## [Unreleased]
 
+### Changed
+
+- The reviewer is told what in the plan the user approved. It holds a change to
+  the request and to that; the rest of the plan is the author's proposal, and a
+  change to existing behaviour that only the proposal asked for is reported as
+  a finding whose choice is the user's. "How to work" asks the author to say
+  what was approved, and to ask the user about such a finding. See
+  [docs/decisions/007-an-unapproved-plan-is-the-authors-proposal.md](docs/decisions/007-an-unapproved-plan-is-the-authors-proposal.md).
+
 ## [0.22.0] - 2026-12-11
 
 Codument is rewritten as a small kit. The change-control layer became more
